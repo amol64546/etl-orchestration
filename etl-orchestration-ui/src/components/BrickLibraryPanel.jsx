@@ -124,7 +124,7 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
         ))}
       </div>
       {/* Pagination controls */}
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 16, gap: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 16, marginBottom: 16, gap: 16 }}>
         <button
           onClick={() => onPageChange && onPageChange(page - 1)}
           disabled={page === 1}

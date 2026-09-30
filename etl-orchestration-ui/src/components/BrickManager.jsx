@@ -156,11 +156,7 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
 
   return (
     <div style={{
-      width: '60vw',
-      minWidth: 600,
-      maxWidth: 1400,
-      margin: '40px auto',
-      padding: 10,
+      width: '100%',
       position: 'relative',
     }}>
       <h2 className="text-xl font-semibold mb-4">{editingId ? '✏️ Edit Connector' : '➕ Create Connector'}</h2>
