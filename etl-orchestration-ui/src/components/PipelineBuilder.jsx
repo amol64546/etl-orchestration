@@ -35,27 +35,27 @@ import Toast from './Toast';
 // Custom node components matching seatunnel-web style
 
 const nodeBoxStyle = {
-  minWidth: 90,
-  maxWidth: 140,
-  minHeight: 32,
-  padding: '4px 8px',
-  fontSize: 12,
+  minWidth: 50,
+  maxWidth: 100,
+  minHeight: 24,
+  padding: '2px 4px',
+  fontSize: 10,
   fontWeight: 'normal',
-  borderRadius: 8,
-  boxShadow: '0 1px 4px rgba(0,0,0,0.07)',
+  borderRadius: 4,
+  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
   background: '#f8fafc',
-  border: '1.5px solid #bcd',
+  border: '1px solid #bcd',
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  lineHeight: 1.2,
+  lineHeight: 1.1,
 };
 
 
 const SourceNode = ({ data, selected }) => (
   <div className={`source-node${selected ? ' selected' : ''}`} style={nodeBoxStyle}>
-    <div style={{ fontSize: 10, fontWeight: 'normal', marginBottom: 2, lineHeight: 1.15 }}>
+    <div style={{ fontSize: 8, fontWeight: 'normal', marginBottom: 1, lineHeight: 1.1 }}>
       {`${data.pluginType || ''} : ${data.configOverrides?.plugin_name || ''} : ${data.name || ''}`}
     </div>
     <Handle type="source" position={Position.Right} />
@@ -64,7 +64,7 @@ const SourceNode = ({ data, selected }) => (
 
 const TransformNode = ({ data, selected }) => (
   <div className={`transform-node${selected ? ' selected' : ''}`} style={nodeBoxStyle}>
-    <div style={{ fontSize: 10, fontWeight: 'normal', marginBottom: 2, lineHeight: 1.15 }}>
+    <div style={{ fontSize: 8, fontWeight: 'normal', marginBottom: 1, lineHeight: 1.1 }}>
       {`${data.pluginType || ''} : ${data.configOverrides?.plugin_name || ''} : ${data.name || ''}`}
     </div>
     <Handle type="target" position={Position.Left} />
@@ -74,7 +74,7 @@ const TransformNode = ({ data, selected }) => (
 
 const SinkNode = ({ data, selected }) => (
   <div className={`sink-node${selected ? ' selected' : ''}`} style={nodeBoxStyle}>
-    <div style={{ fontSize: 10, fontWeight: 'normal', marginBottom: 2, lineHeight: 1.15 }}>
+    <div style={{ fontSize: 8, fontWeight: 'normal', marginBottom: 1, lineHeight: 1.1 }}>
       {`${data.pluginType || ''} : ${data.configOverrides?.plugin_name || ''} : ${data.name || ''}`}
     </div>
     <Handle type="target" position={Position.Left} />
@@ -263,7 +263,7 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
   const onEdgesChange = useCallback((changes) => setEdges((eds) => applyEdgeChanges(changes, eds)), []);
   const onConnect = useCallback((connection) => setEdges((eds) => addEdge({
     ...connection,
-    animated: true,
+    animated: false,
     style: { stroke: '#1976d2', strokeWidth: 2 },
     markerEnd: {
       type: MarkerType.ArrowClosed,
