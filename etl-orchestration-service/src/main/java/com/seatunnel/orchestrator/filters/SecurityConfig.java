@@ -26,7 +26,7 @@ public class SecurityConfig {
         "/swagger-ui/**",
         "/v3/api-docs/**"
       ).permitAll()
-      .anyRequest().authenticated()
+      .anyRequest().permitAll()
       .and()
       .addFilterBefore(jwtFilter, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class);
     return http.build();

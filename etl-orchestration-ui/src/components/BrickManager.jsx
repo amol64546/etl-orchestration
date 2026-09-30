@@ -213,17 +213,15 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
                       style={{
                         minWidth: 160,
                         fontWeight: 500,
-                        color: typeof window !== 'undefined' && document.body.classList.contains('dark') ? '#070707' : '#070808',
                         transition: 'color 0.2s',
                       }}
                     >
                       {field.key}
                     </span>
-                    {/* <span style={{ minWidth: 90, color: '#888', fontSize: 13 }}>{field.valueType}</span> */}
                     <span
+                      className="brick-config-datatype"
                       style={{
                         minWidth: 90,
-                        color: typeof window !== 'undefined' && document.body.classList.contains('dark') ? '#ffe066' : '#888',
                         fontSize: 13
                       }}
                     >

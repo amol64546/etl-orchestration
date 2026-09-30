@@ -172,3 +172,21 @@ body.dark .env-reset-btn {
 .react-flow__node-transform {
   @apply border-amber-500 bg-amber-50;
 }
+
+/* Datatype text styling for BrickManager */
+.brick-config-datatype {
+  color: #888;
+}
+body.dark .brick-config-datatype {
+  color: #ffe066 !important;
+}
+
+/* ValueEditor input background */
+.value-editor-input {
+  background: #fff;
+  color: #000;
+}
+body.dark .value-editor-input {
+  background: #23272f !important;
+  color: #f3f3f3 !important;
+}

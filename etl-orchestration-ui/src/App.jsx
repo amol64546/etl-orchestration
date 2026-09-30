@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 // Theme toggler
-function ThemeToggle() {
+function ThemeToggle({ sidebarOpen }) {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
 
   useEffect(() => {
@@ -10,26 +10,27 @@ function ThemeToggle() {
   }, [theme]);
 
   return (
-    <div style={{ position: 'fixed', bottom: 24, left: 24, zIndex: 9999, pointerEvents: 'auto' }}>
-      <button
-        onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')}
-        style={{
-          background: theme === 'dark' ? '#222' : '#fff',
-          color: theme === 'dark' ? '#fff' : '#222',
-          border: '1.5px solid #bbb',
-          borderRadius: 8,
-          padding: '8px 18px',
-          fontWeight: 600,
-          fontSize: 15,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-          cursor: 'pointer',
-          transition: 'all 0.2s',
-        }}
-        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      >
-        {theme === 'dark' ? '🌙 Dark' : '☀️ Light'}
-      </button>
-    </div>
+    <button
+      onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')}
+      style={{
+        background: theme === 'dark' ? '#222' : '#fff',
+        color: theme === 'dark' ? '#fff' : '#222',
+        border: '1.5px solid #bbb',
+        borderRadius: '50%',
+        width: 40,
+        height: 40,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: 20,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+        cursor: 'pointer',
+        transition: 'all 0.2s',
+      }}
+      title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      {theme === 'dark' ? '🌙' : '☀️'}
+    </button>
   );
 }
 import BrickLibraryPanel from './components/BrickLibraryPanel';
@@ -130,7 +131,7 @@ function App() {
   return (
     <div className="min-h-screen flex flex-row">
       {/* Sidebar */}
-      <div className={`sidebar-panel${sidebarOpen ? ' open' : ''}`} style={{ width: sidebarOpen ? 210 : 56, transition: 'width 0.2s', minHeight: '100vh', zIndex: 20, position: 'relative' }}>
+      <div className={`sidebar-panel${sidebarOpen ? ' open' : ''}`} style={{ width: sidebarOpen ? 210 : 56, transition: 'width 0.2s', minHeight: '100vh', zIndex: 20, position: 'relative', display: 'flex', flexDirection: 'column' }}>
         {/* Hamburger button */}
         <button
           onClick={() => setSidebarOpen(open => !open)}
@@ -164,8 +165,10 @@ function App() {
             >📊 Job Monitor</button>
           </nav>
         )}
+        <div style={{ marginTop: 'auto', paddingBottom: 24, display: 'flex', justifyContent: 'center', width: '100%' }}>
+          <ThemeToggle sidebarOpen={sidebarOpen} />
+        </div>
       </div>
-        <ThemeToggle />
       {/* Main content */}
       <div className="flex-1 p-4" style={{ minHeight: '100vh' }}>
         {/* Always mount PipelineBuilder, hide with CSS if not active */}

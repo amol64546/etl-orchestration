@@ -74,10 +74,10 @@ const ValueEditor = ({ value, onChange, disabled = false }) => {
           value={inputValue}
           onChange={handleValueChange}
           disabled={disabled}
+          className="value-editor-input"
           style={{
             width: 180,
-            border: isValid ? '1px solid #ccc' : '1px solid red',
-            background: typeof window !== 'undefined' && document.body.classList.contains('dark') ? '#23272f' : '#fff'
+            border: isValid ? '1px solid #ccc' : '1px solid red'
           }}
         // style={{ width: 180, border: isValid ? '1px solid #ccc' : '1px solid red' }}
         />
