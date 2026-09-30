@@ -41,3 +41,30 @@ To stop all running services, use the `stop.sh` script:
 ```
 
 This will gracefully terminate the frontend, backend, and SeaTunnel processes.
+
+## Viewing Logs
+
+When the application is started via `run.sh`, the logs for each service are automatically captured and saved with a timestamp in the `logs/` directory.
+
+To follow (tail) the **latest** logs in real-time, you can use the following commands from the project root:
+
+**Tail Backend (Spring Boot) logs:**
+```bash
+tail -f $(ls -t logs/backend/*.log | head -n 1)
+```
+
+**Tail Frontend (React/Vite) logs:**
+```bash
+tail -f $(ls -t logs/frontend/*.log | head -n 1)
+```
+
+**Tail SeaTunnel logs:**
+```bash
+tail -f $(ls -t logs/seatunnel/*.log | head -n 1)
+```
+
+**Tail ALL logs simultaneously:**
+*(This will output logs from all 3 services at once, prefixing each line with the filename).*
+```bash
+tail -f $(ls -t logs/seatunnel/*.log | head -n 1) $(ls -t logs/backend/*.log | head -n 1) $(ls -t logs/frontend/*.log | head -n 1)
+```
