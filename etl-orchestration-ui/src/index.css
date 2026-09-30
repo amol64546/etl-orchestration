@@ -190,3 +190,18 @@ body.dark .value-editor-input {
   background: #23272f !important;
   color: #f3f3f3 !important;
 }
+
+/* Environment Tab Inputs */
+.env-config-item input,
+.env-config-item select {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #fff;
+  color: #333;
+}
+.env-config-item input:focus,
+.env-config-item select:focus {
+  border-color: #1976d2;
+  outline: none;
+}

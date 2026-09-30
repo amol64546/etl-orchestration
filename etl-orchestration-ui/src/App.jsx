@@ -165,7 +165,7 @@ function App() {
             >📊 Job Monitor</button>
           </nav>
         )}
-        <div style={{ marginTop: 'auto', paddingBottom: 24, display: 'flex', justifyContent: 'center', width: '100%' }}>
+        <div style={{ marginTop: 'auto', paddingBottom: 24, paddingLeft: 8, display: 'flex', justifyContent: 'flex-start', width: '100%' }}>
           <ThemeToggle sidebarOpen={sidebarOpen} />
         </div>
       </div>
