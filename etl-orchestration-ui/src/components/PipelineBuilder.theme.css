@@ -85,3 +85,12 @@ body.dark .pipeline-name-header {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32) !important;
   color: var(--edge-color, #ffe066) !important;
 }
+
+/* Hide scrollbar for edit connector modal */
+.edit-connector-modal::-webkit-scrollbar {
+  display: none;
+}
+.edit-connector-modal {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

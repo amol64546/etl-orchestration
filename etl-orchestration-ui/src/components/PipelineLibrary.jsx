@@ -17,6 +17,23 @@ export default function PipelineLibrary({
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
   const [pipelineToDelete, setPipelineToDelete] = React.useState(null);
 
+  const formatDate = (dateString) => {
+    if (!dateString) return '-';
+    try {
+      return new Date(dateString).toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+        hour12: true
+      });
+    } catch (e) {
+      return dateString;
+    }
+  };
+
   return (
     <>
       <div className="brick-panel-container">
@@ -55,10 +72,10 @@ export default function PipelineLibrary({
                 </button>
                 <div className="brick-thumbnail-title">{pipeline.name}</div>
                 <div className="brick-thumbnail-date">
-                  <span>Created: {pipeline.createdOn ? pipeline.createdOn : '-'}</span>
+                  <span>Created: {formatDate(pipeline.createdOn)}</span>
                 </div>
                 <div className="brick-thumbnail-date">
-                  <span>Updated: {pipeline.updatedOn ? pipeline.updatedOn : '-'}</span>
+                  <span>Updated: {formatDate(pipeline.updatedOn)}</span>
                 </div>
               </div>
             ))

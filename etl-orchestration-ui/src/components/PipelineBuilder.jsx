@@ -26,6 +26,7 @@ const defaultEnvConfig = {
 import { Handle, Position } from 'reactflow';
 import ValueEditor from './ValueEditor';
 import './BrickManager.local.css';
+import { PLUGIN_TEMPLATES } from '../constants/pluginTemplates';
 import './PipelineBuilder.local.css';
 import './PipelineBuilder.theme.css';
 import CreatePipelineDialog from './CreatePipelineDialog';
@@ -164,14 +165,39 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
   // Update configFields when configPanelNode changes
   useEffect(() => {
     if (configPanelNode && configPanelNode.data && configPanelNode.data.configOverrides) {
-      const fields = Object.entries(configPanelNode.data.configOverrides).map(([key, value]) => ({
-        key,
-        valueType: typeof value === 'boolean' ? 'boolean' :
-          Array.isArray(value) ? 'array' :
-            typeof value === 'object' ? 'json' :
-              typeof value === 'number' ? 'number' : 'string',
-        value
-      }));
+      const overrides = configPanelNode.data.configOverrides;
+      const typeKey = configPanelNode.data.pluginType?.toLowerCase();
+      const pluginName = overrides.plugin_name;
+      const template = (typeKey && pluginName) ? (PLUGIN_TEMPLATES[typeKey]?.[pluginName] || {}) : {};
+
+      const fields = [];
+      
+      // Start with template fields
+      Object.entries(template).forEach(([key, value]) => {
+        fields.push({
+          key,
+          valueType: typeof value === 'boolean' ? 'boolean' :
+            Array.isArray(value) ? 'array' :
+              typeof value === 'object' ? 'json' :
+                typeof value === 'number' ? 'number' : 'string',
+          value: overrides[key] !== undefined ? overrides[key] : value
+        });
+      });
+
+      // Add extra fields from configOverrides that are not in the template
+      Object.entries(overrides).forEach(([key, value]) => {
+        if (!(key in template)) {
+          fields.push({
+            key,
+            valueType: typeof value === 'boolean' ? 'boolean' :
+              Array.isArray(value) ? 'array' :
+                typeof value === 'object' ? 'json' :
+                  typeof value === 'number' ? 'number' : 'string',
+            value
+          });
+        }
+      });
+
       setConfigFields(fields);
     } else {
       setConfigFields([]);

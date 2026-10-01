@@ -50,6 +50,23 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
     }
   };
 
+  const formatDate = (dateString) => {
+    if (!dateString) return '-';
+    try {
+      return new Date(dateString).toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+        hour12: true
+      });
+    } catch (e) {
+      return dateString;
+    }
+  };
+
   return (
     <div className="brick-panel-container">
       <div className="brick-panel-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -114,10 +131,10 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
               {brick.config?.plugin_name ? `Connector: ${brick.config.plugin_name}` : ''}
             </div>
             <div className="brick-thumbnail-date">
-              <span>Created: {brick.createdOn ? brick.createdOn : '-'}</span>
+              <span>Created: {formatDate(brick.createdOn)}</span>
             </div>
             <div className="brick-thumbnail-date">
-              <span>Updated: {brick.updatedOn ? brick.updatedOn : '-'}</span>
+              <span>Updated: {formatDate(brick.updatedOn)}</span>
             </div>
           </div>
         ))}
