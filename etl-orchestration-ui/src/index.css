@@ -86,9 +86,11 @@ body.dark .env-reset-btn {
 @layer base {
   body {
     @apply bg-gray-50 text-gray-900;
+    --edge-color: #1976d2;
   }
   body.dark {
     @apply bg-gray-900 text-gray-100;
+    --edge-color: #ffe066;
   }
   body.dark .bg-white {
     background-color: #23272f !important;

@@ -244,10 +244,10 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
         source: edge.source,
         target: edge.target,
         animated: false, // default to false, will be toggled by useEffect
-        style: { stroke: '#1976d2', strokeWidth: 2 },
+        style: { stroke: 'var(--edge-color, #1976d2)', strokeWidth: 2 },
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: '#1976d2',
+          color: 'var(--edge-color, #1976d2)',
           width: 18,
           height: 18,
         },
@@ -264,10 +264,10 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
   const onConnect = useCallback((connection) => setEdges((eds) => addEdge({
     ...connection,
     animated: false,
-    style: { stroke: '#1976d2', strokeWidth: 2 },
+    style: { stroke: 'var(--edge-color, #1976d2)', strokeWidth: 2 },
     markerEnd: {
       type: MarkerType.ArrowClosed,
-      color: '#1976d2',
+      color: 'var(--edge-color, #1976d2)',
       width: 18,
       height: 18,
     },
@@ -957,7 +957,7 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
           </div>
           {/* Pipeline Name Header (inside flow editor panel) */}
           <div
-            style={{ position: 'absolute', top: 18, left: 18, zIndex: 40, background: 'rgba(255,255,255,0.92)', borderRadius: 8, boxShadow: '0 2px 8px rgba(25,118,210,0.07)', padding: '7px 18px', fontWeight: 700, fontSize: 18, color: '#1976d2', minWidth: 120, maxWidth: 340, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'pointer', userSelect: 'none' }}
+            className="pipeline-name-header"
             title={pipelineName}
             onDoubleClick={() => setShowRenameDialog(true)}
           >
