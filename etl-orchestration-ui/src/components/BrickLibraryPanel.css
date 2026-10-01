@@ -19,7 +19,7 @@
   color: #1976d2;
 }
 body.dark .brick-panel-modal-content .brick-action-btn {
-  background: #1976d2 !important;
+  background: #31343c !important;
   color: #ffe066 !important;
   border: 1.5px solid #ffe066 !important;
 }
@@ -313,4 +313,104 @@ body.dark .brick-panel-confirm-btn.cancel {
 
 .brick-panel-confirm-btn:hover:not(.cancel) {
   background: #1565c0;
+}
+
+/* Documentation buttons */
+.brick-panel-doc-btn {
+  background: none;
+  border: 1px solid #1976d2;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1976d2;
+  padding: 2px 10px;
+}
+body.dark .brick-panel-doc-btn {
+  border-color: #ffe066 !important;
+  color: #ffe066 !important;
+}
+body.dark .brick-panel-doc-btn:hover {
+  background: #31343c !important;
+}
+
+/* Brick thumbnail extra styling */
+.brick-thumbnail.selected {
+  box-shadow: 0 4px 16px rgba(25,118,210,0.12);
+  border: 2px solid #1976d2;
+}
+body.dark .brick-thumbnail.selected {
+  box-shadow: 0 4px 16px rgba(255,224,102,0.12) !important;
+  border: 2px solid #ffe066 !important;
+}
+
+.brick-thumbnail-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #1976d2;
+  margin-bottom: 6px;
+}
+body.dark .brick-thumbnail-title {
+  color: #ffe066 !important;
+}
+
+.brick-thumbnail-type {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.brick-thumbnail-connector {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 4px;
+}
+body.dark .brick-thumbnail-connector {
+  color: #ccc !important;
+}
+
+.brick-thumbnail-date {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+/* Pagination controls */
+.brick-panel-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.brick-panel-page-btn {
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid #1976d2;
+  background: #fff;
+  color: #1976d2;
+  cursor: pointer;
+}
+.brick-panel-page-btn:disabled {
+  background: #eee;
+  cursor: not-allowed;
+}
+body.dark .brick-panel-page-btn {
+  border-color: #ffe066 !important;
+  color: #ffe066 !important;
+  background: #31343c !important;
+}
+body.dark .brick-panel-page-btn:disabled {
+  background: #23272f !important;
+  color: #888 !important;
+  border-color: #444 !important;
+}
+
+.brick-panel-page-text {
+  font-size: 14px;
+  color: #1976d2;
+}
+body.dark .brick-panel-page-text {
+  color: #ffe066 !important;
 }

@@ -22,6 +22,18 @@ body.dark .sidebar-panel {
   border-right: 1.5px solid #444 !important;
 }
 
+.hamburger-bar {
+  display: block;
+  height: 4px;
+  width: 28px;
+  background: #1976d2;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+body.dark .hamburger-bar {
+  background: #ffe066 !important;
+}
+
 .sidebar-nav {
   margin-top: 24px;
   display: flex;

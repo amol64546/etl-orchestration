@@ -54,7 +54,7 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
       key,
       valueType: typeof value === 'boolean' ? 'boolean' :
         Array.isArray(value) ? 'array' :
-          typeof value === 'object' ? 'object' :
+          typeof value === 'object' ? 'json' :
             typeof value === 'number' ? 'number' : 'string',
       value: formData.config[key] !== undefined ? formData.config[key] : value
     }));
@@ -65,7 +65,7 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
           key,
           valueType: typeof value === 'boolean' ? 'boolean' :
             Array.isArray(value) ? 'array' :
-              typeof value === 'object' ? 'object' :
+              typeof value === 'object' ? 'json' :
                 typeof value === 'number' ? 'number' : 'string',
           value
         });
@@ -139,7 +139,7 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
         value,
         valueType: typeof value === 'boolean' ? 'boolean' :
           Array.isArray(value) ? 'array' :
-            typeof value === 'object' ? 'object' :
+            typeof value === 'object' ? 'json' :
               typeof value === 'number' ? 'number' : 'string'
       }));
       setConfigFields(fields);
@@ -297,7 +297,7 @@ export default function BrickManager({ bricks, onRefresh, editBrick, onClose }) 
                   <option value="number">number</option>
                   <option value="boolean">boolean</option>
                   <option value="array">array</option>
-                  <option value="object">object</option>
+                  <option value="json">json</option>
                 </select>
                 <ValueEditor
                   value={configFields.find(f => f.key === '__new__')?.value}

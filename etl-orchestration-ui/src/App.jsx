@@ -139,9 +139,9 @@ function App() {
           title="Open Navigation"
         >
           <div style={{ width: 28, height: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5 }}>
-            <span style={{ display: 'block', height: 4, width: 28, background: '#1976d2', borderRadius: 2 }}></span>
-            <span style={{ display: 'block', height: 4, width: 28, background: '#1976d2', borderRadius: 2 }}></span>
-            <span style={{ display: 'block', height: 4, width: 28, background: '#1976d2', borderRadius: 2 }}></span>
+            <span className="hamburger-bar"></span>
+            <span className="hamburger-bar"></span>
+            <span className="hamburger-bar"></span>
           </div>
         </button>
         {/* Sidebar labels */}

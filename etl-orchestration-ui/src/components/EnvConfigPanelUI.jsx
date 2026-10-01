@@ -32,7 +32,7 @@ const EnvConfigPanelUI = ({ value, onChange, panelStyle = {}, singleColumn = fal
     const updated = [...newFields];
     updated[idx][field] = val;
     if (field === 'valueType') {
-      updated[idx].value = val === 'number' ? 0 : val === 'boolean' ? false : val === 'array' ? '[]' : val === 'object' ? '{}' : '';
+      updated[idx].value = val === 'number' ? 0 : val === 'boolean' ? false : val === 'array' ? '[]' : val === 'json' ? '{}' : '';
     }
     setNewFields(updated);
   };
@@ -48,7 +48,7 @@ const EnvConfigPanelUI = ({ value, onChange, panelStyle = {}, singleColumn = fal
         let v = f.value;
         if (f.valueType === 'number') v = Number(f.value);
         else if (f.valueType === 'boolean') v = f.value === 'true' || f.value === true;
-        else if (f.valueType === 'array' || f.valueType === 'object') {
+        else if (f.valueType === 'array' || f.valueType === 'json') {
           try { v = JSON.parse(f.value); } catch { v = f.valueType === 'array' ? [] : {}; }
         }
         merged[f.key] = v;
@@ -132,7 +132,7 @@ const EnvConfigPanelUI = ({ value, onChange, panelStyle = {}, singleColumn = fal
                 <option value="number">Number</option>
                 <option value="boolean">Boolean</option>
                 <option value="array">Array</option>
-                <option value="object">Object</option>
+                <option value="json">JSON</option>
               </select>
               {field.valueType === 'boolean' ? (
                 <select

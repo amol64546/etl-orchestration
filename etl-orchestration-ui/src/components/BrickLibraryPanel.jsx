@@ -57,24 +57,24 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
+            className="brick-panel-doc-btn"
             title="Source Connector Docs"
-            style={{ background: 'none', border: '1px solid #1976d2', borderRadius: 4, cursor: 'pointer', fontSize: 14, color: '#1976d2', padding: '2px 10px' }}
             onClick={() => window.open('https://seatunnel.apache.org/docs/2.3.12/connector-v2/source', '_blank')}
           >
             Source Doc
           </button>
           <button
             type="button"
+            className="brick-panel-doc-btn"
             title="Sink Connector Docs"
-            style={{ background: 'none', border: '1px solid #1976d2', borderRadius: 4, cursor: 'pointer', fontSize: 14, color: '#1976d2', padding: '2px 10px' }}
             onClick={() => window.open('https://seatunnel.apache.org/docs/2.3.12/connector-v2/sink', '_blank')}
           >
             Sink Doc
           </button>
           <button
             type="button"
+            className="brick-panel-doc-btn"
             title="Transform Connector Docs"
-            style={{ background: 'none', border: '1px solid #1976d2', borderRadius: 4, cursor: 'pointer', fontSize: 14, color: '#1976d2', padding: '2px 10px' }}
             onClick={() => window.open('https://seatunnel.apache.org/docs/2.3.12/transform-v2', '_blank')}
           >
             Transform Doc
@@ -87,9 +87,8 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
       <div className="brick-panel-scroll">
         {bricks.map(brick => (
           <div
-            className="brick-thumbnail"
+            className={`brick-thumbnail ${selectedBrickId === brick.id ? 'selected' : ''}`}
             key={brick.id}
-            style={selectedBrickId === brick.id ? { boxShadow: '0 4px 16px rgba(25,118,210,0.12)', border: '2px solid #1976d2' } : {}}
             onClick={e => {
               if (e.target.closest('.brick-delete-icon')) return;
               setSelectedBrickId(brick.id);
@@ -109,32 +108,32 @@ export default function BrickLibraryPanel({ bricks, onRefresh, page = 1, totalPa
             >   
               <FaTrash />
             </button>
-            <div style={{ fontWeight: 600, fontSize: '1.1rem', color: '#1976d2', marginBottom: 6 }}>{brick.name}</div>
-            <div style={{ fontSize: 13, color: '#888', marginBottom: 4 }}>{brick.pluginType}</div>
-            <div style={{ fontSize: 13, color: '#444', marginBottom: 4 }}>
+            <div className="brick-thumbnail-title">{brick.name}</div>
+            <div className="brick-thumbnail-type">{brick.pluginType}</div>
+            <div className="brick-thumbnail-connector">
               {brick.config?.plugin_name ? `Connector: ${brick.config.plugin_name}` : ''}
             </div>
-            <div style={{ fontSize: 11, color: '#888', marginBottom: 2 }}>
+            <div className="brick-thumbnail-date">
               <span>Created: {brick.createdOn ? brick.createdOn : '-'}</span>
             </div>
-            <div style={{ fontSize: 11, color: '#888' }}>
+            <div className="brick-thumbnail-date">
               <span>Updated: {brick.updatedOn ? brick.updatedOn : '-'}</span>
             </div>
           </div>
         ))}
       </div>
       {/* Pagination controls */}
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 16, marginBottom: 16, gap: 16 }}>
+      <div className="brick-panel-pagination">
         <button
+          className="brick-panel-page-btn"
           onClick={() => onPageChange && onPageChange(page - 1)}
           disabled={page === 1}
-          style={{ padding: '4px 12px', borderRadius: 4, border: '1px solid #1976d2', background: page === 1 ? '#eee' : '#fff', color: '#1976d2', cursor: page === 1 ? 'not-allowed' : 'pointer' }}
         >Prev</button>
-        <span style={{ fontSize: 14, color: '#1976d2' }}>Page {page} of {totalPages || 1}</span>
+        <span className="brick-panel-page-text">Page {page} of {totalPages || 1}</span>
         <button
+          className="brick-panel-page-btn"
           onClick={() => onPageChange && onPageChange(page + 1)}
           disabled={page === totalPages || totalPages === 0}
-          style={{ padding: '4px 12px', borderRadius: 4, border: '1px solid #1976d2', background: (page === totalPages || totalPages === 0) ? '#eee' : '#fff', color: '#1976d2', cursor: (page === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer' }}
         >Next</button>
       </div>
 

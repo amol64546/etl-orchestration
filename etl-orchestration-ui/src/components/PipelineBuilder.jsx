@@ -168,7 +168,7 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
         key,
         valueType: typeof value === 'boolean' ? 'boolean' :
           Array.isArray(value) ? 'array' :
-            typeof value === 'object' ? 'object' :
+            typeof value === 'object' ? 'json' :
               typeof value === 'number' ? 'number' : 'string',
         value
       }));
@@ -798,7 +798,7 @@ export default function PipelineBuilder({ bricks, pipelines = [], refreshBricks,
                   <option value="number">number</option>
                   <option value="boolean">boolean</option>
                   <option value="array">array</option>
-                  <option value="object">object</option>
+                  <option value="json">json</option>
                 </select>
                 <ValueEditor
                   value={configFields.find(f => f.key === '__new__')?.value}
