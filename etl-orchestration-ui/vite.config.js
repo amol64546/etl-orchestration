@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/etl-orchestration-studio/',
+  base: '/etl-orchestration/',
   plugins: [react()],
   server: {
     port: 3000,

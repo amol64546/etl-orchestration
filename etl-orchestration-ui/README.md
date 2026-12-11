@@ -1,7 +1,11 @@
 ![alt text](image.png)
-https://amol64546.github.io/etl-orchestration-studio/   
+https://amol64546.github.io/etl-orchestration/
 https://seatunnel-orchestrator-1-0-0.onrender.com/swagger-ui/index.html#/
 https://seatunnel-2-3-12.onrender.com
+
+The UI is deployed to GitHub Pages from the `main` branch by the
+`.github/workflows/deploy-pages.yml` workflow. Push changes under
+`etl-orchestration-ui/` to trigger a deployment.
 
 # Issues and Feature needed
 - edge animation and stop job button change in stop job
